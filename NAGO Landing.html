@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NAGO Car Rental — Renta de auto en Cancún y Riviera Maya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          heading: ["'Barlow'", "sans-serif"],
+          body: ["'Inter'", "sans-serif"],
+        },
+        colors: {
+          background: 'hsl(0 0% 4%)',
+          foreground: 'hsl(0 0% 100%)',
+          card: 'hsl(0 0% 9%)',
+          primary: { DEFAULT: 'hsl(356 97% 46%)', 600: 'hsl(356 97% 40%)', 700: 'hsl(356 97% 35%)' },
+          secondary: 'hsl(0 0% 15%)',
+          muted: { DEFAULT: 'hsl(0 0% 20%)', fg: 'hsl(0 0% 70%)' },
+        },
+        borderRadius: { xl2: '1rem' },
+      }
+    }
+  }
+</script>
+<style>
+  :root{
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 9%;
+    --primary: 356 97% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 70%;
+    --border: 255 255 255;
+    --radius: .75rem;
+    --glass-bg: rgba(20,20,20,.4);
+    --glass-border: rgba(255,255,255,.10);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,.4);
+    --glass-blur: 12px;
+  }
+  html,body{background:hsl(var(--background)); color:hsl(var(--foreground));}
+  body{font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;}
+  .font-heading{font-family:'Barlow',sans-serif;}
+  .font-body{font-family:'Inter',sans-serif;}
+
+  .smoked-glass{
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .primary-button{
+    background-color: hsl(var(--primary));
+    color:#fff; font-weight:600; border:none;
+    transition: all .2s ease;
+    display:inline-flex; align-items:center; gap:.5rem; justify-content:center;
+  }
+  .primary-button:hover{
+    background-color: hsl(356 97% 35%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(227,6,19,.4);
+  }
+  .ghost-button{
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border:1px solid rgba(255,255,255,.20);
+    color:#fff; font-weight:500;
+    transition: all .2s ease;
+    display:inline-flex; align-items:center; gap:.5rem; justify-content:center;
+  }
+  .ghost-button:hover{ border-color:rgba(255,255,255,.45); transform:translateY(-2px); }
+
+  /* Subtle red glow accents */
+  .red-glow{ box-shadow: 0 0 0 1px rgba(227,6,19,.25), 0 10px 40px rgba(227,6,19,.18); }
+
+  /* Marquee */
+  .marquee{ overflow:hidden; position:relative; }
+  .marquee-track{ display:flex; gap:3rem; width:max-content; animation: slide 28s linear infinite; }
+  @keyframes slide{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* Hero image treatment */
+  .hero-img-wrap{
+    position:absolute; inset:0; overflow:hidden;
+  }
+  .hero-img{
+    width:100%; height:100%; object-fit:cover; object-position:center;
+    filter: brightness(.55) contrast(1.05) saturate(.9);
+  }
+  .hero-overlay{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1200px 500px at 20% 20%, rgba(227,6,19,.10), transparent 60%),
+      linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 55%, rgba(10,10,10,1) 100%);
+  }
+
+  /* Card image placeholder stripes */
+  .car-ph{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.04) 0 8px, transparent 8px 16px),
+      linear-gradient(180deg, #1a1a1a, #0b0b0b);
+    background-size: 22px 22px, 100% 100%;
+  }
+
+  /* Ticker dot */
+  .dot{ width:6px; height:6px; border-radius:99px; background:#fff; display:inline-block; opacity:.55;}
+
+  /* Form */
+  .nago-input{
+    width:100%;
+    background: rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.12);
+    color:#fff; border-radius: .75rem;
+    padding:.75rem 1rem; font-family:'Inter', sans-serif; font-size:.95rem;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .nago-input::placeholder{ color: rgba(255,255,255,.40); }
+  .nago-input:focus{ outline:none; border-color: hsl(356 97% 46% / .7); background: rgba(255,255,255,.06); }
+
+  /* Sections */
+  section{ scroll-margin-top: 96px; }
+
+  /* Divider label */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:'Barlow',sans-serif; font-weight:700;
+    font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+    color: rgba(255,255,255,.65);
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background: hsl(356 97% 46%); display:inline-block; }
+
+  /* Nav link underline */
+  .nav-link{ position:relative; transition: color .15s ease; }
+  .nav-link::after{
+    content:''; position:absolute; left:50%; bottom:-6px; transform: translateX(-50%);
+    width:0; height:2px; background: hsl(356 97% 46%); transition: width .2s ease;
+  }
+  .nav-link:hover{ color:#fff; }
+  .nav-link:hover::after{ width:100%; }
+
+  /* Bigger line-height tight for hero */
+  .tight{ line-height: .92; }
+
+  /* Hide scrollbar in horizontal marquee wrapper  */
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+
+  /* Red vertical accent */
+  .red-bar{ width:2px; height:28px; background: hsl(356 97% 46%); display:inline-block; }
+
+  .reveal{opacity:0; transform:translateY(16px); transition: opacity .55s ease, transform .55s ease;}
+  .reveal.is-in{opacity:1; transform:none;}
+  /* Prevent layout flash before React mounts */
+  #root:empty::before{
+    content:""; position:fixed; inset:0; background:#0a0a0a;
+  }
+
+  /* ===== Testimonials marquee ===== */
+  .testimonials-wrap{ position:relative; }
+  .marquee{
+    position:relative;
+    overflow:hidden;
+    /* fade mask on both sides */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    padding: 10px 0; /* room for card hover lift */
+  }
+  .marquee-track{
+    display:flex;
+    width: max-content;
+    gap: 20px;
+    will-change: transform;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .marquee-track-a{ animation: marquee-scroll 55s linear infinite; }
+  .marquee-track-b{ animation: marquee-scroll-reverse 75s linear infinite; }
+  .marquee:hover .marquee-track{ animation-play-state: paused; }
+
+  @keyframes marquee-scroll {
+    from { transform: translate3d(0,0,0); }
+    to   { transform: translate3d(-50%,0,0); }
+  }
+  @keyframes marquee-scroll-reverse {
+    from { transform: translate3d(-50%,0,0); }
+    to   { transform: translate3d(0,0,0); }
+  }
+  .marquee-item{
+    flex: 0 0 auto;
+    width: 360px;
+  }
+  @media (min-width: 768px){
+    .marquee-item{ width: 420px; }
+  }
+  .review-card{
+    height: 100%;
+    min-height: 240px;
+    transition: transform .3s ease, border-color .3s ease;
+  }
+  .review-card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,.18);
+  }
+
+  /* entrance reveal for the whole testimonials section */
+  .testimonials-wrap .marquee{
+    animation: testimonial-fade-in .8s ease .1s both;
+  }
+  .testimonials-wrap .marquee + .marquee{
+    animation-delay: .25s;
+  }
+  @keyframes testimonial-fade-in{
+    from{ opacity:0; transform: translateY(20px); }
+    to  { opacity:1; transform:none; }
+  }
+
+  /* ===== Floating WhatsApp FAB ===== */
+  .wa-fab-wrap{
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(16px) scale(.9);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .wa-fab-wrap.is-ready{
+    opacity: 1;
+    transform: none;
+  }
+  .wa-fab-wrap > *{ pointer-events: auto; }
+
+  .wa-fab{
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(140deg, #25D366 0%, #128C7E 100%);
+    box-shadow:
+      0 10px 28px rgba(37,211,102,.45),
+      0 4px 12px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.25);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .wa-fab:hover{
+    transform: scale(1.06);
+    box-shadow:
+      0 14px 34px rgba(37,211,102,.55),
+      0 6px 14px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .wa-fab:active{ transform: scale(.97); }
+
+  /* pulsing ring */
+  .wa-fab-pulse{
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 2px solid #25D366;
+    opacity: 0;
+    animation: wa-pulse 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes wa-pulse {
+    0%   { transform: scale(.85); opacity: .7; }
+    70%  { transform: scale(1.35); opacity: 0; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+
+  /* moving sheen / destello */
+  .wa-fab-sheen{
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(115deg,
+      transparent 0%,
+      rgba(255,255,255,0) 30%,
+      rgba(255,255,255,.55) 50%,
+      rgba(255,255,255,0) 70%,
+      transparent 100%);
+    transform: skewX(-20deg);
+    animation: wa-sheen 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes wa-sheen {
+    0%   { left: -120%; }
+    55%  { left: 140%; }
+    100% { left: 140%; }
+  }
+
+  .wa-fab-icon{
+    position: relative;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+  }
+
+  /* ===== WhatsApp panel ===== */
+  .wa-panel{
+    animation: wa-panel-in .28s cubic-bezier(.2,.7,.2,1) both;
+    transform-origin: bottom right;
+  }
+  @keyframes wa-panel-in{
+    from{ opacity:0; transform: translateY(10px) scale(.96); }
+    to  { opacity:1; transform: none; }
+  }
+  .wa-avatar{
+    width: 40px; height: 40px;
+    border-radius: 999px;
+    background: linear-gradient(140deg, #25D366 0%, #128C7E 100%);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 12px rgba(37,211,102,.4), inset 0 1px 0 rgba(255,255,255,.25);
+    flex-shrink: 0;
+  }
+  .wa-quick:hover{
+    background: rgba(37,211,102,.08);
+    border-color: rgba(37,211,102,.35);
+  }
+  .wa-open-full:hover{
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37,211,102,.4);
+  }
+
+  @media (max-width: 480px){
+    .wa-fab-wrap{ right: 14px; bottom: 14px; }
+    .wa-fab{ width: 56px; height: 56px; }
+  }
+</style>
+</head>
+<body class="font-body">
+<div id="root"></div>
+
+<!-- React + Motion -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@11.15.0/dist/framer-motion.js"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useRef, useMemo } = React;
+const { motion, AnimatePresence } = window.Motion || window.FramerMotion || window.framerMotion || {};
+// framer-motion UMD exposes on window.Motion
+const M = (window.Motion && window.Motion.motion) || motion;
+const AP = (window.Motion && window.Motion.AnimatePresence) || AnimatePresence;
+
+// ========= WhatsApp config =========
+const WHATSAPP_NUMBER = '5219981093631'; // NAGO Car Rental — número oficial
+const WHATSAPP_DEFAULT_MSG = 'Hola NAGO, me gustaría reservar un auto.';
+const whatsappUrl = (text) => {
+  const msg = encodeURIComponent(text || WHATSAPP_DEFAULT_MSG);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+};
+const openWhatsapp = (text) => {
+  // Navega como un clic nativo — esto evita bloqueos de iframes / popup blockers
+  // que sí fallan con window.open.
+  window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer');
+};
+
+// ========= Icons (inline, Lucide-style) =========
+const Icon = ({ d, size=20, stroke=2, className='' }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {d}
+  </svg>
+);
+const MapPin = (p)=> <Icon {...p} d={<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>} />;
+const CarIcon = (p)=> <Icon {...p} d={<><path d="M7 17h10"/><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></>} />;
+const ShieldCheck = (p)=> <Icon {...p} d={<><path d="M12 3 4 6v6c0 4.5 3.5 8.5 8 9 4.5-.5 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></>} />;
+const Clock = (p)=> <Icon {...p} d={<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>} />;
+const Check = (p)=> <Icon {...p} d={<path d="m5 12 5 5 9-11"/>} />;
+const ArrowRight = (p)=> <Icon {...p} d={<><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></>} />;
+const Phone = (p)=> <Icon {...p} d={<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.9 19.9 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/>} />;
+const Mail = (p)=> <Icon {...p} d={<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>} />;
+const MessageCircle = (p)=> <Icon {...p} d={<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/>} />;
+const Menu = (p)=> <Icon {...p} d={<><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></>} />;
+const XIcon = (p)=> <Icon {...p} d={<><path d="M6 6l12 12"/><path d="M18 6 6 18"/></>} />;
+const Star = (p)=> <Icon {...p} d={<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7Z"/>} />;
+const ChevronRight = (p)=> <Icon {...p} d={<path d="m9 6 6 6-6 6"/>} />;
+const Gauge = (p)=> <Icon {...p} d={<><path d="M12 14 8 10"/><circle cx="12" cy="14" r="9"/><path d="M12 5v2"/></>} />;
+const Users = (p)=> <Icon {...p} d={<><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M22 18c-.4-2.4-2.1-3.8-4.5-4"/></>} />;
+const Luggage = (p)=> <Icon {...p} d={<><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M9 20v1"/><path d="M15 20v1"/></>} />;
+const Cog = (p)=> <Icon {...p} d={<><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></>} />;
+
+// WhatsApp brand icon (filled, official glyph)
+const WhatsAppIcon = ({size=24, className=''})=>(
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true">
+    <path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.48-1.318.1-.244.1-.487.1-.73 0-.215-.015-.3-.17-.3-.414 0-2.024-.673-2.383-.67zM16 0C7.178 0 0 7.178 0 16c0 3.068.86 5.967 2.42 8.448l-1.566 4.648a1 1 0 0 0 1.273 1.262l4.73-1.487A15.895 15.895 0 0 0 16 32c8.822 0 16-7.178 16-16S24.822 0 16 0zm0 29.333c-2.728 0-5.348-.804-7.577-2.326l-.53-.342-4.168 1.309 1.352-4.01-.346-.552A13.236 13.236 0 0 1 2.667 16C2.667 8.652 8.652 2.667 16 2.667S29.333 8.652 29.333 16 23.348 29.333 16 29.333z"/>
+  </svg>
+);
+
+// ========= Animation helpers =========
+const inViewFade = (i=0) => ({
+  initial: { opacity: 0, y: 22 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: .55, delay: i*.07, ease: [.2,.7,.2,1] },
+});
+
+const FadeIn = ({children, delay=0, className=''}) => (
+  <div className={className} style={{transitionDelay: (delay||0)+'s'}}>{children}</div>
+);
+
+// ========= Logo Mark =========
+const LogoMark = () => (
+  <div className="flex items-center gap-2.5">
+    <div className="relative h-8 w-8 rounded-md grid place-items-center"
+      style={{background:'linear-gradient(135deg,#1a1a1a,#0a0a0a)', border:'1px solid rgba(255,255,255,.12)'}}>
+      <span className="font-heading font-extrabold text-[13px] tracking-tight"
+        style={{color:'hsl(356 97% 46%)'}}>N</span>
+      <span className="absolute -right-0.5 -bottom-0.5 block w-1.5 h-1.5 rounded-full"
+        style={{background:'hsl(356 97% 46%)', boxShadow:'0 0 8px hsl(356 97% 46%)'}}/>
+    </div>
+    <div className="leading-none">
+      <div className="font-heading font-extrabold text-[15px] tracking-wide">NAGO</div>
+      <div className="font-heading font-semibold text-[9.5px] tracking-[.28em] text-white/60 -mt-[2px]">CAR RENTAL</div>
+    </div>
+  </div>
+);
+
+// ========= Navbar =========
+const NAV_LINKS = [
+  { id:'inicio', label:'Inicio' },
+  { id:'catalogo', label:'Catálogo' },
+  { id:'beneficios', label:'Beneficios' },
+  { id:'contacto', label:'Contacto' },
+];
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="fixed top-4 left-0 right-0 z-50 px-4 lg:px-16">
+      <div className="smoked-glass rounded-full flex justify-between items-center px-4 sm:px-6 py-2.5 max-w-6xl mx-auto">
+        <a href="#inicio" className="shrink-0"><LogoMark/></a>
+        <nav className="hidden md:flex items-center gap-8 text-sm text-white/80">
+          {NAV_LINKS.map(l => (
+            <a key={l.id} href={`#${l.id}`} className="nav-link">{l.label}</a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <a href="#contacto" className="primary-button rounded-full px-5 py-2 text-sm hidden sm:inline-flex">
+            Reserva ya <ArrowRight size={15}/>
+          </a>
+          <button onClick={()=>setOpen(o=>!o)} className="md:hidden ghost-button rounded-full w-9 h-9">
+            {open ? <XIcon size={18}/> : <Menu size={18}/>}
+          </button>
+        </div>
+      </div>
+      <AP>
+      {open && (
+        <M.div
+          initial={{opacity:0, y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}
+          className="md:hidden mt-2 max-w-6xl mx-auto smoked-glass rounded-2xl p-4 flex flex-col gap-3 text-sm">
+          {NAV_LINKS.map(l=>(
+            <a key={l.id} href={`#${l.id}`} onClick={()=>setOpen(false)} className="text-white/85 py-1">{l.label}</a>
+          ))}
+          <a href="#contacto" onClick={()=>setOpen(false)} className="primary-button rounded-full px-5 py-2 text-sm mt-1">Reserva ya</a>
+        </M.div>
+      )}
+      </AP>
+    </div>
+  );
+};
+
+// ========= Hero =========
+const Hero = () => {
+  return (
+    <section id="inicio" className="relative min-h-[640px] h-[92vh] w-full flex items-end overflow-hidden">
+      <div className="hero-img-wrap">
+        <img src="assets/nago-hero.jpeg" alt="NAGO Car Rental — flota en Cancún" className="hero-img"/>
+        <div className="hero-overlay"/>
+      </div>
+
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 lg:px-8 pb-16 md:pb-24 pt-28">
+        <div className="max-w-3xl">
+          <div className="smoked-glass rounded-full inline-flex items-center gap-2 px-3 py-1.5 text-xs text-white/90" style={{transitionDelay:'0.00s'}}>
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-80" style={{background:'hsl(356 97% 46%)'}}/>
+              <span className="relative inline-flex rounded-full h-2 w-2" style={{background:'hsl(356 97% 46%)'}}/>
+            </span>
+            Abierto 24 Horas · Cancún & Riviera Maya
+          </div>
+
+          <h1 className="font-heading font-extrabold uppercase text-white tight mt-5 text-[clamp(2.25rem,6vw,4.75rem)]" style={{transitionDelay:'0.07s'}}>
+            Renta de auto en<br/>
+            <span className="inline-flex items-baseline gap-3">
+              <span className="red-bar" style={{transform:'translateY(6px)'}}/> Cancún
+              <span className="text-white/40 font-normal italic text-[.55em] pl-1">y</span>
+              Riviera Maya
+            </span>
+          </h1>
+
+          <p className="mt-5 text-white/75 text-base md:text-lg max-w-xl leading-relaxed" style={{transitionDelay:'0.14s'}}>
+            Servicio 24 horas. Te lo llevamos a donde te encuentres.
+            <span className="text-white"> Sin cargos ocultos.</span>
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3" style={{transitionDelay:'0.21s'}}>
+            <a href="#catalogo" className="primary-button rounded-full px-6 py-3 text-sm md:text-base">
+              Ver Catálogo <ArrowRight size={16}/>
+            </a>
+            <a href="#contacto" className="ghost-button rounded-full px-6 py-3 text-sm md:text-base">
+              <MessageCircle size={16}/> Contactar por WhatsApp
+            </a>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/70 text-sm" style={{transitionDelay:'0.28s'}}>
+            <div className="flex items-center gap-2">
+              <div className="flex gap-0.5">{[0,1,2,3,4].map(i=>(<Star key={`star-${i}`} size={14} stroke={0} style={{fill:'hsl(356 97% 46%)'}}/>))}</div>
+              <span>4.9 · 380+ huéspedes</span>
+            </div>
+            <div className="flex items-center gap-2"><ShieldCheck size={16}/><span>Seguros e impuestos incluidos</span></div>
+            <div className="flex items-center gap-2"><MapPin size={16}/><span>Entrega a tu hotel</span></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Side vertical label */}
+      <div className="hidden xl:flex absolute right-6 bottom-24 z-10 items-center gap-3 text-white/50 text-[11px] tracking-[.3em] font-heading font-semibold"
+        style={{writingMode:'vertical-rl', transform:'rotate(180deg)'}}>
+        <span>EST. 2019 · QUINTANA ROO</span>
+      </div>
+    </section>
+  );
+};
+
+// ========= Marquee Strip =========
+const BENEFITS = ["Seguros Incluidos","Impuestos Incluidos","Kilometraje Libre","Aire Acondicionado","Entrega a Domicilio","Sin Cargos Ocultos"];
+const MarqueeStrip = () => {
+  const row = (
+    <div className="marquee-track py-3">
+      {[...BENEFITS, ...BENEFITS].map((t, i)=>(
+        <div key={i} className="flex items-center gap-3 shrink-0">
+          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/15"><Check size={12}/></span>
+          <span className="font-heading font-semibold tracking-wide uppercase text-sm">{t}</span>
+          <span className="dot mx-2"/>
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <div className="relative marquee" style={{background:'hsl(356 97% 46%)'}}>
+      {row}
+      <div className="absolute inset-y-0 left-0 w-24 pointer-events-none" style={{background:'linear-gradient(90deg, hsl(356 97% 46%), transparent)'}}/>
+      <div className="absolute inset-y-0 right-0 w-24 pointer-events-none" style={{background:'linear-gradient(270deg, hsl(356 97% 46%), transparent)'}}/>
+    </div>
+  );
+};
+
+// ========= Section heading =========
+const SectionHeading = ({ eyebrow, title, subtitle, align='left' }) => (
+  <div className={`max-w-2xl ${align==='center'?'mx-auto text-center':''}`}>
+    <div className="eyebrow">{eyebrow}</div>
+    <h2 className="font-heading font-extrabold uppercase text-white mt-3 text-[clamp(1.75rem,4vw,3rem)] tight">
+      {title}
+    </h2>
+    {subtitle && <p className="text-white/65 mt-4 text-[15px] md:text-base leading-relaxed">{subtitle}</p>}
+  </div>
+);
+
+// ========= Catalog =========
+const CARS = [
+  {
+    id:'vento',
+    img:'assets/car-vento.jpeg',
+    name:'Volkswagen Vento',
+    transmission:'Automático',
+    category:'Sedán Compacto',
+    pax:5, bags:3, hp:'110 HP',
+    price:'800.00',
+    featured:false,
+    tagline:'Eficiente y cómodo para ciudad y carretera.',
+  },
+  {
+    id:'aveo',
+    img:'assets/car-aveo.jpeg',
+    name:'Chevrolet Aveo',
+    transmission:'Automático',
+    category:'Sedán Económico',
+    pax:5, bags:2, hp:'98 HP',
+    price:'750.00',
+    featured:false,
+    tagline:'La opción más accesible, ideal para estancias cortas.',
+  },
+  {
+    id:'forte',
+    img:'assets/car-forte.jpeg',
+    name:'Kia Forte',
+    transmission:'Automático',
+    category:'Sedán Medio',
+    pax:5, bags:3, hp:'147 HP',
+    price:'850.00',
+    featured:true,
+    tagline:'Equilibrio entre potencia, espacio y confort.',
+  },
+  {
+    id:'tracker',
+    img:'assets/car-tracker.jpeg',
+    name:'Chevrolet Tracker',
+    transmission:'Automático',
+    category:'SUV Compacta',
+    pax:5, bags:4, hp:'132 HP',
+    price:'1,100.00',
+    featured:false,
+    tagline:'SUV ligera, perfecta para cenotes y carretera.',
+  },
+  {
+    id:'changan',
+    img:'assets/car-changan.jpeg',
+    name:'Alvis Changan',
+    transmission:'Automático',
+    category:'SUV Familiar',
+    pax:5, bags:4, hp:'160 HP',
+    price:'1,300.00',
+    featured:false,
+    tagline:'La SUV más amplia de nuestra flota.',
+  },
+];
+
+const CarCard = ({ car, index }) => {
+  return (
+    <div data-reveal-index={index} className="smoked-glass rounded-2xl overflow-hidden flex flex-col group relative transition-transform hover:-translate-y-1.5" style={{transitionDelay: (index*0.07)+'s'}}>
+      {car.featured && (
+        <div className="absolute top-4 left-4 z-10 text-[10px] font-heading font-bold tracking-[.2em] uppercase px-2.5 py-1 rounded-full"
+          style={{background:'hsl(356 97% 46%)', color:'#fff'}}>Más reservado</div>
+      )}
+      <div className="relative aspect-[4/3] overflow-hidden" style={{background:'#0b0b0b'}}>
+        <img src={car.img} alt={car.name} loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+        <div className="absolute inset-0 pointer-events-none"
+          style={{background:'linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(10,10,10,.55) 100%)'}}/>
+        {/* floor line */}
+        <div className="absolute bottom-0 inset-x-0 h-px bg-white/10"/>
+        {/* category chip */}
+        <div className="absolute top-4 right-4 text-[10px] font-heading font-semibold tracking-[.2em] uppercase px-2.5 py-1 rounded-full bg-black/60 text-white/80 border border-white/10">
+          {car.category}
+        </div>
+      </div>
+
+      <div className="p-6 flex flex-col gap-4 flex-1">
+        <div>
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="font-heading font-bold text-2xl leading-tight">{car.name}</h3>
+          </div>
+          <div className="text-white/50 text-xs uppercase tracking-[.15em] font-heading font-semibold mt-1">
+            {car.transmission}
+          </div>
+        </div>
+
+        <p className="text-white/65 text-sm leading-relaxed">{car.tagline}</p>
+
+        <div className="grid grid-cols-3 gap-2 text-xs text-white/70 border-y border-white/10 py-3">
+          <div className="flex items-center gap-1.5"><Users size={14}/> {car.pax} pax</div>
+          <div className="flex items-center gap-1.5"><Luggage size={14}/> {car.bags} mal.</div>
+          <div className="flex items-center gap-1.5"><Gauge size={14}/> {car.hp}</div>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-3">
+          <div>
+            <div className="text-white/50 text-[11px] uppercase tracking-[.18em] font-heading font-semibold">Desde</div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-white/60 text-sm">MXN</span>
+              <span className="text-2xl font-heading font-extrabold" style={{color:'hsl(356 97% 60%)'}}>${car.price}</span>
+              <span className="text-white/50 text-xs">/ día</span>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" className="primary-button w-full py-2.5 rounded-lg text-sm">
+          Reservar este auto <ArrowRight size={15}/>
+        </a>
+        <div className="text-[11px] text-white/45 -mt-1 text-center">Renta por 24 h · Depósito en garantía</div>
+      </div>
+    </div>
+  );
+};
+const CarCardClose = null;
+const Catalog = () => {
+  const [filter, setFilter] = useState('Todos');
+  const tabs = ['Todos','Sedán','SUV'];
+  const filtered = useMemo(()=>{
+    if (filter==='Todos') return CARS;
+    if (filter==='Sedán') return CARS.filter(c=>c.category.toLowerCase().includes('sedán'));
+    return CARS.filter(c=>c.category.toLowerCase().includes('suv'));
+  },[filter]);
+
+  return (
+    <section id="catalogo" className="relative py-24 md:py-32 px-4 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <FadeIn>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+            <SectionHeading
+              eyebrow="Nuestra Flota"
+              title="Encuentra el auto perfecto para tu viaje"
+              subtitle="Modelos recientes, revisados y listos para carretera. Precios en MXN, todo incluido."/>
+            <div className="smoked-glass rounded-full p-1 inline-flex self-start md:self-end">
+              {tabs.map(t=>(
+                <button key={t} onClick={()=>setFilter(t)}
+                  className={`px-4 py-1.5 text-sm rounded-full font-heading font-semibold transition-colors
+                    ${filter===t ? 'text-white' : 'text-white/60 hover:text-white'}`}
+                  style={filter===t ? {background:'hsl(356 97% 46%)'} : {}}>
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((car, i)=>(
+            <CarCard key={car.id} car={car} index={i}/>
+          ))}
+        </div>
+
+        <FadeIn delay={.1}>
+          <div className="mt-10 text-center text-white/55 text-sm">
+            ¿No encuentras lo que buscas? <a href="#contacto" className="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">Escríbenos por WhatsApp</a> y armamos tu renta.
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+};
+
+// ========= Features =========
+const FEATURES = [
+  { Icon: MapPin,      title:'Cobertura Total',   body:'Cancún, Riviera Maya y Playa del Carmen. Kilometraje libre en Quintana Roo y Yucatán.' },
+  { Icon: CarIcon,     title:'Entrega a Domicilio', body:'Te llevamos el auto hasta la puerta de tu hotel, Airbnb o donde te encuentres.' },
+  { Icon: ShieldCheck, title:'Todo Incluido',     body:'Sin sorpresas. Nuestros precios ya incluyen seguros, impuestos y asistencia.' },
+  { Icon: Clock,       title:'Abierto 24 Horas',  body:'Atención y servicio todos los días, a cualquier hora. Llega tarde, te esperamos.' },
+];
+
+const Features = () => (
+  <section id="beneficios" className="relative py-24 md:py-32 px-4 lg:px-8">
+    {/* subtle accent */}
+    <div aria-hidden className="absolute inset-x-0 -top-8 flex justify-center pointer-events-none">
+      <div className="h-px w-40 bg-white/10"/>
+    </div>
+    <div className="max-w-6xl mx-auto">
+      <FadeIn>
+        <SectionHeading
+          eyebrow="Por qué elegirnos"
+          title="Hecho para turistas, pensado como locales"
+          subtitle="Operamos en la zona hace años. Lo que ves es lo que pagas y el auto llega donde lo pidas."/>
+      </FadeIn>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+        {FEATURES.map(({Icon:I, title, body}, i)=>(
+          <div key={title} className="smoked-glass rounded-2xl p-6 flex flex-col gap-4 hover:border-white/20 hover:-translate-y-1 transition-all" style={{transitionDelay: (i*0.07)+'s'}}>
+            <div className="w-11 h-11 rounded-xl grid place-items-center"
+              style={{background:'rgba(227,6,19,.12)', border:'1px solid rgba(227,6,19,.35)', color:'hsl(356 97% 60%)'}}>
+              <I size={20} stroke={2}/>
+            </div>
+            <div>
+              <h3 className="font-heading font-bold text-lg">{title}</h3>
+              <p className="text-white/65 text-sm mt-1.5 leading-relaxed">{body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* inline stats row */}
+      <FadeIn delay={.1}>
+        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            {k:'4.9★', v:'Calificación promedio'},
+            {k:'24/7', v:'Atención al cliente'},
+            {k:'380+', v:'Huéspedes atendidos'},
+            {k:'0', v:'Cargos ocultos'},
+          ].map(s=>(
+            <div key={s.v} className="smoked-glass rounded-xl p-5">
+              <div className="font-heading font-extrabold text-3xl" style={{color:'hsl(356 97% 60%)'}}>{s.k}</div>
+              <div className="text-white/60 text-xs uppercase tracking-[.15em] font-heading font-semibold mt-1">{s.v}</div>
+            </div>
+          ))}
+        </div>
+      </FadeIn>
+
+      {/* Testimonials */}
+      <Testimonials/>
+    </div>
+  </section>
+);
+
+// ========= Testimonials — Google Reviews reales =========
+const REVIEWS = [
+  {
+    name:'Jordi Pérez O\'Shea',
+    meta:'Local Guide · Google',
+    rating:5,
+    quote:'I really strongly recommend Nago. After having read tons of reviews with horror stories about hidden charges and so forth, we finally booked with Nago. We rented an automatic Aveo for 20 days and the experience was excellent.',
+    initials:'JP',
+    color:'hsl(210 75% 50%)',
+  },
+  {
+    name:'Jairo Llanos Burgos',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Muy buen lugar para rentar un vehículo, precios cómodos, muy eficientes, entregan puntual y limpios. Muy accesibles para el lugar de entrega. Les rento cada mes y siempre me solucionan de inmediato. ¡Les doy un mil!',
+    initials:'JL',
+    color:'hsl(356 97% 46%)',
+  },
+  {
+    name:'Diana Osorio',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Excelente servicio. Buenos carros, ágiles y lo más importante: sin valores ocultos. En mi caso personal, se me presentó una falla con un carro, llamé e inmediatamente me lo reemplazaron por otro. Atención 100%.',
+    initials:'DO',
+    color:'hsl(38 92% 50%)',
+  },
+  {
+    name:'Juan Carlos González',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Fui de vacaciones a Cancún y me recomendaron NAGO Car Rental. Tienen varias opciones de autos, el servicio del personal es excelente. Seguros incluidos, kilometraje libre y lo mejor: me llevaron el carro hasta el aeropuerto. Lo recomiendo al 100%.',
+    initials:'JG',
+    color:'hsl(145 60% 42%)',
+  },
+  {
+    name:'Hugo Mattos',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Estuve en la Riviera Maya, el personal nos entregó el carro en el aeropuerto, cómodo y lleno todas las expectativas. Uno de los carros presentó un problema y fue cambiado oportunamente. Muy buena atención, excelentes precios.',
+    initials:'HM',
+    color:'hsl(270 55% 55%)',
+  },
+  {
+    name:'Leslie Harrington Smith',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Second time renting a car through City Car and they contracted through NAGO. Excellent experience with very friendly staff and great service all the way through our rental. Very responsive and supportive.',
+    initials:'LH',
+    color:'hsl(180 60% 45%)',
+  },
+  {
+    name:'Gihane Mouyer',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'We rented our car from Miguel and the service was impeccable. We were very apprehensive before renting, given everything we had read about rental companies. Excellent value for money.',
+    initials:'GM',
+    color:'hsl(330 70% 55%)',
+  },
+  {
+    name:'Nelzon Cerón',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Excelente servicio, muy profesional todo. Lo más importante: sin cargos ocultos como muchas otras compañías.',
+    initials:'NC',
+    color:'hsl(20 85% 52%)',
+  },
+  {
+    name:'Stefano',
+    meta:'Local Guide · Google',
+    rating:5,
+    quote:'Súper empresa de rent a car, confiable, puntual, muy amable. Para renta vacacional y para renta larga. Lo recomiendo.',
+    initials:'ST',
+    color:'hsl(200 70% 45%)',
+  },
+  {
+    name:'Manuel E. Jiménez',
+    meta:'Google Reviews',
+    rating:5,
+    quote:'Excelente atención y servicio, muy rápido y trato amable. Entrega y devolución del auto en el hotel.',
+    initials:'MJ',
+    color:'hsl(160 55% 42%)',
+  },
+];
+
+const ReviewCard = ({r}) => (
+  <figure className="review-card smoked-glass rounded-2xl p-7 relative overflow-hidden flex flex-col">
+    {/* decorative quote */}
+    <div aria-hidden className="absolute -top-6 -right-2 font-heading font-extrabold text-[9rem] leading-none select-none"
+      style={{color:'hsl(356 97% 46%)', opacity:.08}}>"</div>
+
+    <div className="flex items-center justify-between relative">
+      <div className="flex items-center gap-0.5">
+        {[...Array(r.rating)].map((_,j)=>(
+          <Star key={j} size={15} stroke={0} color="hsl(48 96% 58%)" style={{fill:'hsl(48 96% 58%)'}}/>
+        ))}
+      </div>
+      {/* Google G mark */}
+      <div className="flex items-center gap-1.5 text-[10px] font-heading font-semibold tracking-[.2em] uppercase text-white/45">
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.6-.2-2.3H12v4.4h5.9c-.3 1.4-1 2.6-2.2 3.4v2.8h3.6c2.1-1.9 3.2-4.8 3.2-8.3z"/>
+          <path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.3-2.6l-3.6-2.8c-1 .7-2.3 1.1-3.7 1.1-2.8 0-5.3-1.9-6.1-4.5H2.2v2.8C4.1 20.7 7.8 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.9 14.2c-.2-.7-.3-1.4-.3-2.2s.1-1.5.3-2.2V7H2.2C1.4 8.5 1 10.2 1 12s.4 3.5 1.2 5l3.7-2.8z"/>
+          <path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1C17.4 2.1 14.9 1 12 1 7.8 1 4.1 3.3 2.2 7l3.7 2.8c.8-2.6 3.3-4.4 6.1-4.4z"/>
+        </svg>
+        Google
+      </div>
+    </div>
+
+    <blockquote className="relative mt-4 text-white/85 text-[14.5px] leading-relaxed flex-1">
+      "{r.quote}"
+    </blockquote>
+
+    <figcaption className="relative mt-6 pt-5 border-t border-white/10 flex items-center gap-3">
+      <div className="w-11 h-11 rounded-full grid place-items-center font-heading font-bold text-sm shrink-0"
+        style={{background:`linear-gradient(135deg, ${r.color}, ${r.color.replace(')',' / .6)').replace('hsl','hsla')})`, color:'#fff', border:'1px solid rgba(255,255,255,.12)'}}>
+        {r.initials}
+      </div>
+      <div className="min-w-0">
+        <div className="font-heading font-bold text-white text-sm truncate">{r.name}</div>
+        <div className="text-white/50 text-[11px] uppercase tracking-[.14em] font-heading font-semibold mt-0.5 truncate">
+          {r.meta}
+        </div>
+      </div>
+    </figcaption>
+  </figure>
+);
+
+const Testimonials = () => {
+  // Split into two rows that scroll at different speeds for richer motion
+  const rowA = REVIEWS.slice(0, 6);
+  const rowB = REVIEWS.slice(4).concat(REVIEWS.slice(0,2));
+  return (
+    <div className="mt-20 testimonials-wrap">
+      <FadeIn>
+        <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
+          <div>
+            <div className="eyebrow">Opiniones reales</div>
+            <h3 className="font-heading font-extrabold uppercase tracking-tight text-white text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.05] mt-2">
+              Lo que dicen nuestros huéspedes
+            </h3>
+          </div>
+          <div className="flex items-center gap-3 smoked-glass rounded-full px-4 py-2">
+            <div className="flex items-center gap-0.5">
+              {[...Array(5)].map((_,i)=>(
+                <Star key={i} size={14} stroke={0} color="hsl(48 96% 58%)" style={{fill:'hsl(48 96% 58%)'}}/>
+              ))}
+            </div>
+            <span className="text-sm text-white/80"><span className="font-heading font-bold text-white">4.9</span> · Reseñas verificadas</span>
+          </div>
+        </div>
+      </FadeIn>
+
+      {/* Row A */}
+      <div className="marquee">
+        <div className="marquee-track marquee-track-a">
+          {[...rowA, ...rowA].map((r,i)=>(
+            <div key={`a-${i}`} className="marquee-item"><ReviewCard r={r}/></div>
+          ))}
+        </div>
+      </div>
+
+      {/* Row B */}
+      <div className="marquee mt-5">
+        <div className="marquee-track marquee-track-b">
+          {[...rowB, ...rowB].map((r,i)=>(
+            <div key={`b-${i}`} className="marquee-item"><ReviewCard r={r}/></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ========= How it works =========
+const STEPS = [
+  { n:'01', t:'Elige tu auto', b:'Revisa el catálogo y selecciona el modelo que se ajuste a tu viaje.' },
+  { n:'02', t:'Cotiza y reserva', b:'Confírmanos fechas y lugar por WhatsApp. Te enviamos el total, todo incluido.' },
+  { n:'03', t:'Recíbelo donde estés', b:'Te llevamos el auto a tu hotel, Airbnb o al aeropuerto. Firmas y listo.' },
+];
+const HowItWorks = () => (
+  <section className="relative py-24 md:py-28 px-4 lg:px-8">
+    <div className="max-w-6xl mx-auto">
+      <FadeIn>
+        <SectionHeading
+          eyebrow="Cómo funciona"
+          title="Tres pasos y a la carretera"/>
+      </FadeIn>
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+        {STEPS.map((s,i)=>(
+          <FadeIn key={s.n} delay={i*.05}>
+            <div className="smoked-glass rounded-2xl p-6 h-full relative overflow-hidden">
+              <div className="absolute -right-4 -top-6 font-heading font-extrabold text-[7rem] leading-none text-white/[.04] select-none">{s.n}</div>
+              <div className="relative">
+                <div className="font-heading font-bold text-[11px] tracking-[.25em]" style={{color:'hsl(356 97% 60%)'}}>PASO {s.n}</div>
+                <h3 className="font-heading font-bold text-xl mt-2">{s.t}</h3>
+                <p className="text-white/65 text-sm mt-2 leading-relaxed">{s.b}</p>
+              </div>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+// ========= Contact / CTA =========
+const PAY = ['Visa','Mastercard','PayPal','Diners Club','Efectivo'];
+
+const ContactForm = () => {
+  const [state, setState] = useState({ name:'', phone:'', pickup:'', dropoff:'', car:'Kia Forte Automático' });
+  const [sent, setSent] = useState(false);
+  const update = (k)=> (e)=> setState(s=>({...s, [k]: e.target.value}));
+  const submit = (e)=>{
+    e.preventDefault();
+    // build WhatsApp message with name, dates, and selected car
+    const fmt = (d)=>{
+      if (!d) return '—';
+      try { return new Date(d+'T00:00:00').toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'}); }
+      catch { return d; }
+    };
+    const days = (()=>{
+      if (!state.pickup || !state.dropoff) return null;
+      const a = new Date(state.pickup+'T00:00:00');
+      const b = new Date(state.dropoff+'T00:00:00');
+      const n = Math.max(1, Math.round((b-a)/86400000));
+      return n;
+    })();
+    const lines = [
+      `Hola NAGO 👋, me gustaría cotizar una renta:`,
+      ``,
+      `• Nombre: ${state.name || '—'}`,
+      `• Contacto: ${state.phone || '—'}`,
+      `• Recolección: ${fmt(state.pickup)}`,
+      `• Entrega: ${fmt(state.dropoff)}`,
+      days ? `• Días: ${days}` : null,
+      `• Auto: ${state.car}`,
+      ``,
+      `¿Me pueden confirmar disponibilidad y total? ¡Gracias!`,
+    ].filter(Boolean);
+    openWhatsapp(lines.join('\n'));
+    setSent(true);
+    setTimeout(()=>setSent(false), 3500);
+  };
+
+  return (
+    <form onSubmit={submit} className="smoked-glass rounded-2xl p-6 md:p-8 flex flex-col gap-4">
+      <div>
+        <div className="eyebrow">Solicitar cotización</div>
+        <h3 className="font-heading font-bold text-2xl mt-2">Arma tu renta en 30 segundos</h3>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <input required className="nago-input" placeholder="Tu nombre" value={state.name} onChange={update('name')}/>
+        <input required className="nago-input" placeholder="WhatsApp o teléfono" value={state.phone} onChange={update('phone')}/>
+        <input required type="date" className="nago-input" placeholder="Fecha recolección" value={state.pickup} onChange={update('pickup')}/>
+        <input required type="date" className="nago-input" placeholder="Fecha entrega" value={state.dropoff} onChange={update('dropoff')}/>
+      </div>
+      <select className="nago-input" value={state.car} onChange={update('car')}>
+        {CARS.map(c=><option key={c.id} value={`${c.name} ${c.transmission}`} style={{background:'#111'}}>{c.name} {c.transmission} — MXN ${c.price}/día</option>)}
+      </select>
+
+      <button type="submit" className="primary-button rounded-xl py-3 mt-1">
+        {sent ? <><Check size={16}/> Solicitud enviada</> : <><MessageCircle size={16}/> Cotizar por WhatsApp</>}
+      </button>
+      <p className="text-[11px] text-white/45 text-center -mt-1">Respondemos en minutos, las 24 h.</p>
+    </form>
+  );
+};
+
+const Contact = () => (
+  <section id="contacto" className="relative py-24 md:py-32 px-4 lg:px-8">
+    <div className="max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <FadeIn>
+          <div>
+            <SectionHeading
+              eyebrow="Contacto"
+              title="Reserva tu auto hoy mismo."
+              subtitle="Escríbenos por WhatsApp o llena el formulario. Te contactamos con el total exacto, sin letras chiquitas."/>
+
+            <div className="mt-8 flex flex-col gap-5">
+              <a href="tel:+5219981093631" className="flex items-center gap-4 group">
+                <div className="w-11 h-11 rounded-xl grid place-items-center shrink-0"
+                  style={{background:'rgba(227,6,19,.12)', border:'1px solid rgba(227,6,19,.35)', color:'hsl(356 97% 60%)'}}>
+                  <Phone size={18}/>
+                </div>
+                <div>
+                  <div className="text-white/50 text-[11px] uppercase tracking-[.2em] font-heading font-semibold">Teléfono / WhatsApp</div>
+                  <div className="font-heading font-extrabold text-2xl md:text-3xl" style={{color:'hsl(356 97% 60%)'}}>+52 1 998 109 3631</div>
+                </div>
+              </a>
+
+              <a href="mailto:nago9392@gmail.com" className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl grid place-items-center shrink-0 smoked-glass"><Mail size={18}/></div>
+                <div>
+                  <div className="text-white/50 text-[11px] uppercase tracking-[.2em] font-heading font-semibold">Email</div>
+                  <div className="text-white">nago9392@gmail.com</div>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl grid place-items-center shrink-0 smoked-glass"><MapPin size={18}/></div>
+                <div>
+                  <div className="text-white/50 text-[11px] uppercase tracking-[.2em] font-heading font-semibold">Oficina</div>
+                  <div className="text-white leading-relaxed">Carr. Cancún — Tulum 15, Blvd Luis Donaldo Colosio, 77500 Cancún, Q.R., México</div>
+                  <a href="https://maps.google.com/?q=Carr.+Cancún+Tulum+15,+Blvd+Luis+Donaldo+Colosio,+Cancún" target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm mt-1.5" style={{color:'hsl(356 97% 60%)'}}>
+                    Ver en Google Maps <ChevronRight size={14}/>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <div className="text-white/50 text-[11px] uppercase tracking-[.2em] font-heading font-semibold mb-3">Métodos de pago</div>
+              <div className="flex flex-wrap gap-2">
+                {PAY.map(p=>(
+                  <div key={p} className="smoked-glass rounded-full px-3.5 py-1.5 text-xs text-white/85">{p}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={.1}>
+          <ContactForm/>
+        </FadeIn>
+      </div>
+    </div>
+  </section>
+);
+
+// ========= Footer =========
+const Footer = () => (
+  <footer className="border-t border-white/10 px-4 lg:px-8 py-10">
+    <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="flex items-center gap-4">
+        <LogoMark/>
+        <span className="text-white/40 text-xs">· Cancún, Q.R. México</span>
+      </div>
+      <div className="flex items-center gap-5 text-sm text-white/55">
+        <a href="#" className="hover:text-white">Términos</a>
+        <a href="#" className="hover:text-white">Privacidad</a>
+        <a href="#" className="hover:text-white">Cookies</a>
+      </div>
+      <div className="text-white/45 text-xs">© 2026 NAGO Car Rental. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+);
+
+// ========= App =========
+// ========= Floating WhatsApp button =========
+const FloatingWhatsApp = () => {
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(()=>{
+    // show after scrolling past the hero a bit
+    const onScroll = ()=> setMounted(window.scrollY > 300);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+    return ()=> window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const quickMessages = [
+    { label:'Quiero cotizar una renta', msg:'Hola NAGO 👋, me gustaría cotizar una renta. ¿Podrían ayudarme?' },
+    { label:'¿Tienen disponibilidad hoy?', msg:'Hola NAGO, ¿tienen autos disponibles para rentar hoy mismo?' },
+    { label:'Pregunta sobre precios', msg:'Hola NAGO, ¿me pueden compartir la lista de precios y autos disponibles?' },
+    { label:'Entrega en mi hotel / aeropuerto', msg:'Hola NAGO, me gustaría saber si pueden entregar el auto en mi hotel / aeropuerto.' },
+  ];
+
+  return (
+    <div className={`wa-fab-wrap ${mounted ? 'is-ready' : ''}`}>
+      {open && (
+        <div className="wa-panel smoked-glass rounded-2xl p-4 w-[320px] max-w-[calc(100vw-2rem)]">
+          <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+            <div className="wa-avatar">
+              <WhatsAppIcon size={22}/>
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="font-heading font-bold text-white text-[15px] leading-tight">NAGO Car Rental</div>
+              <div className="flex items-center gap-1.5 text-[11px] text-white/60 mt-0.5">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full" style={{background:'#25D366', opacity:.8}}/>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5" style={{background:'#25D366'}}/>
+                </span>
+                En línea · Responde en minutos
+              </div>
+            </div>
+            <button onClick={()=>setOpen(false)} className="text-white/50 hover:text-white/90 transition-colors w-7 h-7 rounded-full grid place-items-center hover:bg-white/5" aria-label="Cerrar">
+              <XIcon size={16}/>
+            </button>
+          </div>
+          <div className="text-white/70 text-[12.5px] mt-3 mb-2 leading-relaxed">
+            ¡Hola! 👋 Escríbenos por WhatsApp. Elige un tema o envíanos tu mensaje directo:
+          </div>
+          <div className="flex flex-col gap-1.5">
+            {quickMessages.map((q,i)=>(
+              <a key={i}
+                href={whatsappUrl(q.msg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={()=>setOpen(false)}
+                className="wa-quick text-left text-[13px] text-white/85 px-3 py-2.5 rounded-xl border border-white/10 hover:border-white/25 hover:bg-white/5 transition-all flex items-center justify-between gap-2 group no-underline">
+                <span className="truncate">{q.label}</span>
+                <ChevronRight size={14} className="text-white/40 group-hover:text-white/80 group-hover:translate-x-0.5 transition-all"/>
+              </a>
+            ))}
+          </div>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}
+            className="wa-open-full mt-3 w-full rounded-xl py-2.5 text-[13px] font-heading font-semibold inline-flex items-center justify-center gap-2 transition-all no-underline"
+            style={{background:'#25D366', color:'#fff'}}>
+            <WhatsAppIcon size={16}/> Abrir WhatsApp
+          </a>
+        </div>
+      )}
+
+      <button
+        onClick={()=>setOpen(o=>!o)}
+        aria-label="Contactar por WhatsApp"
+        className="wa-fab">
+        <span className="wa-fab-pulse" aria-hidden></span>
+        <span className="wa-fab-sheen" aria-hidden></span>
+        <span className="wa-fab-icon">
+          {open ? <XIcon size={26}/> : <WhatsAppIcon size={30}/>}
+        </span>
+      </button>
+    </div>
+  );
+};
+
+const App = () => {
+  return (
+    <div className="relative">
+      <Navbar/>
+      <Hero/>
+      <MarqueeStrip/>
+      <Catalog/>
+      <Features/>
+      <HowItWorks/>
+      <Contact/>
+      <Footer/>
+      <FloatingWhatsApp/>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+
+</script>
+</body>
+</html>
